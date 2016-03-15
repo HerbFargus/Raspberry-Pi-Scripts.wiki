@@ -1,0 +1,101 @@
+# Getting Plymouth to work on a fresh raspbian image (3.18.11-v7+)
+
+## Get Plymouth
+
+```
+sudo apt-get install plymouth plymouth-drm
+```
+
+## Fix Pango Issues
+
+```
+wget https://gist.githubusercontent.com/alanpullen/cdfeb71bd6d85edabf87/raw/5f44e180191e5b02ae8882743db2b8f1a04f9892/plymouth-pango-fix.sh
+chmod +x plymouth-pango-fix.sh
+./plymouth-pango-fix.sh
+```
+
+## Create initramfs image
+
+```
+sudo update-initramfs -c -k $(uname -r)
+```
+
+## Add Image to /boot/config.txt
+
+`sudo nano /boot/config.txt`
+
+```
+initramfs initrd.img-3.18.11-v7+
+```
+
+## Setup loading of fbtft modules
+
+`sudo nano /etc/initramfs-tools/scripts/init-top/spi`
+
+```
+#!/bin/sh
+
+modprobe spi_bcm2835
+```
+Make the script executable:
+```
+sudo chmod +x /etc/initramfs-tools/scripts/init-top/spi
+```
+## List fbtft modules
+
+`sudo nano /etc/initramfs-tools/modules`
+
+```
+spi_bcm2835
+fbtft
+fbtft_device name=hy28a verbose=0
+fb_ili9320
+```
+## Plymouth
+
+Tell plymouth to use /dev/fb1:
+```text
+echo "export FRAMEBUFFER=/dev/fb1" | sudo tee /etc/initramfs-tools/conf.d/fb1
+```
+
+List plymouth themes
+```text
+$ plymouth-set-default-theme --list
+details
+fade-in
+glow
+joy
+script
+solar
+spacefun
+spinfinity
+spinner
+text
+```
+
+Set theme
+```text
+sudo plymouth-set-default-theme joy
+```
+
+Update initramfs (add -v to get more info)
+```text
+sudo update-initramfs -u
+```
+
+Add to */boot/cmdline.txt* (all in one line)
+```text
+fbcon=map:10 splash quiet plymouth.ignore-serial-consoles
+```
+
+```text
+Parameter                        | Description
+---------------------------------|-----------------------------------------------
+fbcon=map:10                     | Console: try /dev/fb1 first, then /dev/fb0
+splash                           | Show splash
+quiet                            | Don't show boot messages (errors will show)
+plymouth.ignore-serial-consoles  |   
+```
+
+
+Reboot
