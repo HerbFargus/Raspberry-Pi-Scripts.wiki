@@ -4,15 +4,15 @@
 
 `screen -S IRC irssi`
 
-Set Nickname: `/set nick <nick>`
+Set Nickname: `/nick <nick>`
 
-Set Real Name: `/set real_name <Real Name>`
+Set Real Name: `/real_name <Real Name>`
 
 Connect to Freenode: `/connect irc.freenode.net 8001`
 
 Join Channel: `/join #retropie`
 
-Private Message: /query <NICK>
+Private Message: `/query <NICK>`
 
 Setting up Logs:
 
