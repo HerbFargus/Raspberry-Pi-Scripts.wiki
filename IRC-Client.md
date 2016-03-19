@@ -12,6 +12,7 @@ Connect to Freenode: `/connect irc.freenode.net 8001`
 
 Join Channel: `/join #retropie`
 
+Private Message: /query <NICK>
 
 Setting up Logs:
 
