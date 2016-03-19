@@ -20,7 +20,8 @@ Setting up Logs:
 
 Set Log Path:
 
-`/SET autolog_path ~/IRCLOGS`
+` /SET autolog_path ~/irclogs/$tag/$0.log`
+
 More Info Here: 
 
 http://ubuntuforums.org/showthread.php?t=1010780
