@@ -1,4 +1,4 @@
-# Getting Plymouth to work on a fresh raspbian image (3.18.11-v7+)
+# Getting Plymouth to work on a fresh raspbian Wheezy image (3.18.11-v7+)
 
 ## Get Plymouth
 
@@ -150,3 +150,5 @@ Apply any Plymouth Changes:
 Other Helpful Links:
 
 http://raspberrypi.stackexchange.com/questions/37820/custom-splash-screen-on-raspbian-jessie
+
+http://raspberrypi.stackexchange.com/questions/24900/plymouth-on-raspberry-pi
