@@ -146,3 +146,7 @@ plymouth-set-default-theme --list
 
 Apply any Plymouth Changes:
 `update-initramfs -u` 
+
+Other Helpful Links:
+
+http://raspberrypi.stackexchange.com/questions/37820/custom-splash-screen-on-raspbian-jessie
