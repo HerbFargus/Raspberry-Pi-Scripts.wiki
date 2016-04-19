@@ -99,3 +99,50 @@ plymouth.ignore-serial-consoles  |
 
 
 Reboot
+
+
+### Starting with a fresh RetroPie 3.7
+
+#### Install Plymouth
+
+```
+sudo apt-get install plymouth plymouth-themes
+```
+
+Make initramfs
+```
+sudo update-initramfs -c -k $(uname -r)
+```
+
+Add Initramfs to config.txt
+```
+sudo nano /boot/config.txt
+initramfs initrd.img-X.XX.XX+
+```
+
+Set theme
+```
+sudo plymouth-set-default-theme text
+```
+
+Update initramfs
+```
+sudo update-initramfs -u
+```
+Update commandline.txt
+```
+sudo nano /boot/cmdline.txt
+fbcon=map:10 splash quiet plymouth.ignore-serial-consoles
+```
+
+TEST YOUR THEME:
+plymouthd
+
+plymouth --show-splash
+
+plymouth quit 
+
+plymouth-set-default-theme --list
+
+Apply any Plymouth Changes:
+`update-initramfs -u` 
