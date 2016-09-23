@@ -44,6 +44,55 @@ navigate to camera folder:
 
 `ls *.jpg > stills.txt`
 
+
+### Raspbian Jessie
+
+Rename your files:
+
+```
+ls *.jpg| awk 'BEGIN{ a=0 }{ printf "mv %s image%04d.jpg\n", $0, a++ }' | bash
+```
+from: http://raspberrypi.stackexchange.com/questions/48095/alternative-to-mencoder-and-ffmpeg-for-timelapse-in-raspbian-jessie
+
+Install gstreamer:
+
+```
+sudo apt-get install gstreamer1.0-tools gstreamer1.0-plugins-good gstreamer1.0-omx  gstreamer1.0-plugins-bad
+```
+
+examples:
+
+mp4
+
+```
+gst-launch-1.0 -v multifilesrc location=image%04d.jpg caps="image/jpeg,framerate=\(fraction\)30/1" ! jpegdec ! queue ! videoscale ! video/x-raw, width=1296, height=976 ! queue ! omxh264enc target-bitrate=15000000 control-rate=variable ! video/x-h264, profile=high ! h264parse ! mp4mux ! filesink location=todays_video.mp4
+```
+
+avi
+
+```
+gst-launch-1.0 multifilesrc location=image%06d.jpg index=1 caps="image/jpeg,framerate=24/1" ! jpegdec ! omxh264enc ! avimux ! filesink location=timelapse.avi
+```
+
+nonworking so far...
+
+install libav-tools
+
+```
+sudo apt-get install libav-tools
+```
+
+create timelapse (adapt path to where your images are)
+
+```
+avconv -r 24 -f image2 -i /home/pi/camera/*.jpg -r 24 -vcodec libx264 -crf 20 -g 15 timelapse.mp4
+```
+
+
+
+
+### Raspbian Wheezy
+
 `sudo apt-get install mencoder`
 
 ```
