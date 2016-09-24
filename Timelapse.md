@@ -95,6 +95,10 @@ avconv -r 24 -f image2 -i /home/pi/camera/*.jpg -r 24 -vcodec libx264 -crf 20 -g
 
 `sudo apt-get install mencoder`
 
+
+`ls *.jpg > stills.txt`
+
+
 ```
 mencoder -nosound -ovc lavc -lavcopts vcodec=mpeg4:aspect=16/9:vbitrate=8000000 -vf scale=1920:1080 -o timelapse.avi -mf type=jpeg:fps=24 mf://@stills.txt
 ```
