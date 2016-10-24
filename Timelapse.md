@@ -103,6 +103,14 @@ avconv -r 24 -f image2 -i /home/pi/camera/*.jpg -r 24 -vcodec libx264 -crf 20 -g
 mencoder -nosound -ovc lavc -lavcopts vcodec=mpeg4:aspect=16/9:vbitrate=8000000 -vf scale=1920:1080 -o timelapse.avi -mf type=jpeg:fps=24 mf://@stills.txt
 ```
 
+### Using FFMPEG to compile timelapse video (on a windows PC)
+
+this assumes all the image are the same dimensions and type, and all the files are named sequentially.
+
+```
+C:\Users\username\Desktop\TIMELAPSE_WORKING\PICTURES>C:\Users\username\Desktop\TIMELAPSE_WORKING\FFMPEG\ffmpeg-20161023-5867234-win64-static\bin\ffmpeg.exe -start_number 1 -i plant%d.jpg -c:v libx264 timelapse.mp4
+```
+
 ### Scheduling timelapse sessions
 
 - set a fake time on boot e.g. `sudo date -s "10 JAN 2016 0:0:00"`
