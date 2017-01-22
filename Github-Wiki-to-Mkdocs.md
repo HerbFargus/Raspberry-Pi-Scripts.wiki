@@ -246,7 +246,78 @@ mkdocs gh-deploy
 
 TODO:
 
-- Logo
-- First Installation TOC
+#### Adding a Logo:
+
+```
+mkdir images
+```
+save image to `images/logo.svg`
+
+in `mkdocs.yml`
+```
+extra:
+  logo: 'images/logo.png'
+```
+**Custom CSS to size and position logo**
+
+create a file `stylesheets/extras.css`
+
+in `mkdocs.yml`
+```
+extra_css:
+  - 'stylesheets/extra.css'
+```
+
+
+```
+.md-header-nav__button.md-logo img {
+    display: block;
+    height: 50px;
+    width: 50px;
+}
+
+.md-header-nav__button.md-logo {
+    margin: 0rem;
+    padding: 0rem;
+}
+
+.md-nav__button img {
+    width: 50px;
+    height: 50px;
+}
+```
+
+Change table heading colour to Black:
+```
+.md-typeset table:not([class]) th:not([align]){text-align:left}.md-typeset table:not([class]) th{min-width:10rem;padding:1.2rem 1.6rem;background-color:rgba(0, 0, 0, 1);color:#fff;vertical-align:top}
+```
+
+#### Colour Palettes
+```
+  palette:
+    primary: 'grey'
+    accent: 'red'
+```
+
+#### Github Nav
+
+in `mkdocs.yml`
+```
+repo_name: 'RetroPie-Setup'
+repo_url: 'https://github.com/RetroPie/RetroPie-Setup'
+```
+
+### Add social links and copyright
+
+```
+  social:
+    - type: 'github'
+      link: 'https://github.com/RetroPie'
+    - type: 'twitter'
+      link: 'https://twitter.com/retropieproject'
+
+copyright: 'Copyright &copy; 2017 The RetroPie Project'
+```
+
 - Nav for HomePage, Github, Forum? 
-- Change Colour scheme for Data Table Hyperlinks
+
