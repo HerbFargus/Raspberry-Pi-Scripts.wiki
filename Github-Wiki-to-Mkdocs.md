@@ -161,7 +161,7 @@ theme: material
 extra:
   logo: 'images/logo.svg'
   palette:
-    primary: 'grey'
+    primary: 'red'
     accent: 'red'
   social:
     - type: 'github'
@@ -173,11 +173,35 @@ extra_css:
 repo_name: 'RetroPie-Setup'
 repo_url: 'https://github.com/RetroPie/RetroPie-Setup'
 
+markdown_extensions:
+  - pymdownx.arithmatex
+  - pymdownx.betterem(smart_enable=all)
+  - pymdownx.caret
+  - pymdownx.critic
+  - pymdownx.emoji:
+      emoji_generator: !!python/name:pymdownx.emoji.to_svg
+  - pymdownx.inlinehilite
+  - pymdownx.magiclink
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.superfences
+  - pymdownx.tasklist(custom_checkbox=true)
+  - pymdownx.tilde
+
 copyright: 'Copyright &copy; 2017 The RetroPie Project'
       
 pages:
 - Home: index.md
-- Quick Start: First-Installation.md
+- First Installation: First-Installation.md
+- Getting Started: 
+    - Arcade Quick Start: Managing-ROMs.md
+    - Transferring Roms: Transferring-Roms.md
+    - Scraper: Scraper.md
+    - Themes: Themes.md
+    - Runcommand: Runcommand.md
+    - Updating RetroPie: Updating-RetroPie.md
+    - SSH: SSH.md
+    - Wifi: Wifi.md
 - Emulators:
     - 3do: 3do.md
     - Amiga: Amiga.md
@@ -203,7 +227,7 @@ pages:
     - Game Gear: Game-Gear.md
     - Game & Watch: Game-&-Watch.md
     - GemRB: GemRB.md
-    - Genesis / Megadrive: Genesis-Megadrive.md
+    - Genesis/Megadrive: Genesis-Megadrive.md
     - Intellivision: Intellivision.md
     - Love: Love.md
     - lr-fbalpha: lr-fbalpha.md
@@ -273,66 +297,63 @@ pages:
     - Wolfenstein 3D: Wolfenstein-3D.md
     - Xrick: Xrick.md
 - Controllers:
-    - Bluetooth Controller: Setting-up-a-Bluetooth-controller.md
-    - 8bitdo Controller: Setting-up-an-8bitdo-Bluetooth-controller.md
-    - N64 Controller: Setting-up-an-N64-controller.md
-    - PS3 Controller: Setting-up-a-PS3-controller.md
-    - PS4 Controller: Setting-up-a-PS4-controller.md
-    - Ouya Controller: Setting-up-a-Wireless-Ouya-Controller.md
-    - XBox 360 Controller: Setting-up-the-XBox360-controller.md
-    - Wii U Pro Controller: Setting-up-Wii-U-Pro-controller.md
-    - GPIO Modules: GPIO-Modules.md
-    - Logitech Controllers: Logitech-controllers.md
+    - Bluetooth: Setting-up-a-Bluetooth-controller.md
+    - 8bitdo: Setting-up-an-8bitdo-Bluetooth-controller.md
+    - N64: Setting-up-an-N64-controller.md
+    - PS3: Setting-up-a-PS3-controller.md
+    - PS4: Setting-up-a-PS4-controller.md
+    - Ouya: Setting-up-a-Wireless-Ouya-Controller.md
+    - XBox 360: Setting-up-the-XBox360-controller.md
+    - Logitech: Logitech-controllers.md
     - Xiaomi Gamepad: Xiaomi-Gamepad.md
-    - Xin-Mo Controller: Xin-Mo-Controller.md
+    - Xin-Mo: Xin-Mo-Controller.md
     - Spinners and Trackballs: Spinners-and-Trackballs.md
     - Mobile Gamepad: Mobile-Gamepad.md
     - Virtual Gamepad: Virtual-Gamepad.md
+    - Wii U Pro: Setting-up-Wii-U-Pro-controller.md
     - Wiimotes with classic controllers: Wiimotes-with-classic-controllers.md
+    - GPIO Modules: GPIO-Modules.md
 - Advanced Configuration:
     - BIOS: BIOS.md
-    - Child friendly EmulationStation: Child-friendly-EmulationStation.md
     - Changelogs: Changelogs.md
     - Configuration Editor: Configuration-Editor.md
-    - Creating Your Own EmulationStation Theme: Creating-Your-Own-EmulationStation-Theme.md
-    - EmulationStation: EmulationStation.md
-    - Managing ROMs: Managing-ROMs.md
-    - Manual Installation: Manual-Installation.md
     - Mapping a Controller for Intellivision: Mapping-a-Controller-for-Intellivision.md
     - Memory Split: Memory-Split.md
-    - Netplay: Netplay.md
-    - Odroid: Odroid.md
     - Optimization for Nintendo 64: Optimization-for-Nintendo-64.md
     - Overclocking: Overclocking.md
-    - RetroAchievements: RetroAchievements.md
-    - RetroArch Configuration: RetroArch-Configuration.md
-    - RetroArch: RetroArch.md
-    - RetroPie Arch Linux Flavor: RetroPie-Arch-Linux-Flavor.md
-    - RetroPie install for OSMC with external memory USB Drive: RetroPie-install-for-OSMC-with-external-memory-USB-Drive.md
-    - RetroPie Ubuntu 16.04 LTS x86 Flavor: RetroPie-Ubuntu-16.04-LTS-x86-Flavor.md
-    - Runcommand: Runcommand.md
     - Running ROMs from a Network Share: Running-ROMs-from-a-Network-Share.md
     - Running ROMs from a USB drive: Running-ROMs-from-a-USB-drive.md
-    - Scraper: Scraper.md
-    - Shaders and Smoothing: Shaders-and-Smoothing.md
-    - Smaller RetroArch Screen: Smaller-RetroArch-Screen.md
-    - Sound Issues: Sound-Issues.md
-    - Speed Issues: Speed-Issues.md
     - Splashscreen: Splashscreen.md
-    - SSH: SSH.md
     - Supported Systems: Supported-Systems.md
     - Take and Scrape Your Own Screenshots: Take-and-Scrape-Your-Own-Screenshots.md
-    - Themes: Themes.md
-    - Transferring Roms: Transferring-Roms.md
     - Universal Controller Calibration & Mapping Using xboxdrv: Universal-Controller-Calibration-&-Mapping-Using-xboxdrv.md
-    - Updating RetroPie: Updating-RetroPie.md
-    - Video Issues: Video-Issues.md
-    - Wifi: Wifi.md
+- RetroArch:
+    - RetroArch: RetroArch.md
+    - RetroArch Configuration: RetroArch-Configuration.md
+    - RetroAchievements: RetroAchievements.md
+    - Netplay: Netplay.md
+    - Shaders and Smoothing: Shaders-and-Smoothing.md
+    - Smaller RetroArch Screen: Smaller-RetroArch-Screen.md
+- EmulationStation:
+    - EmulationStation: EmulationStation.md
+    - Child friendly EmulationStation: Child-friendly-EmulationStation.md
+    - Creating Your Own EmulationStation Theme: Creating-Your-Own-EmulationStation-Theme.md
+- Platforms:
+    - Raspbian: Manual-Installation.md
+    - Ubuntu: RetroPie-Ubuntu-16.04-LTS-x86-Flavor.md
+    - Odroid: Odroid.md
+    - Arch Linux: RetroPie-Arch-Linux-Flavor.md
+    - OSMC: RetroPie-install-for-OSMC-with-external-memory-USB-Drive.md
+- Troubleshooting:
     - FAQ: FAQ.md
+    - Sound Issues: Sound-Issues.md
+    - Speed Issues: Speed-Issues.md
+    - Video Issues: Video-Issues.md
 - Developers:
     - Building RetroPie Archives: Building-RetroPie-Archives.md
     - Convert RetroPie SD Card Image to NOOBS Image: Convert-RetroPie-SD-Card-Image-to-NOOBS-Image.md
     - Shell Style Guide: Shell-Style-Guide.md
+
 ```
 
 
