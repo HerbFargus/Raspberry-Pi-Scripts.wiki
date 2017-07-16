@@ -1,4 +1,45 @@
-# Getting Plymouth to work on a fresh raspbian Wheezy image (3.18.11-v7+)
+Installing Plymouth on Raspbian Jessie:
+
+This assumes you are using raspbian lite. otherwise plymouth will already be installed.
+
+```
+sudo apt-get install plymouth plymouth-themes
+```
+Install Raspberry Pi Foundation Pixel splash
+
+```
+sudo apt-get install pix-plym-splash
+```
+
+Enable in /boot/cmdline.txt
+
+add `quiet splash plymouth.ignore-serial-consoles` on the same line
+
+and remove `plymouth.enable=0` if you're using retropie
+
+List Themes:
+
+```
+plymouth-set-default-theme --list
+```
+
+Set Default Theme:
+
+```
+sudo plymouth-set-default-theme yourtheme
+```
+
+Test Theme:
+
+```
+sudo plymouthd
+sudo plymouth --show-splash
+sudo plymouth quit 
+```
+
+
+
+# [Outdated] Getting Plymouth to work on a fresh raspbian Wheezy image (3.18.11-v7+)
 
 ## Get Plymouth
 
