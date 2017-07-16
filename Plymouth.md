@@ -37,6 +37,12 @@ sudo plymouth --show-splash
 sudo plymouth quit 
 ```
 
+If you want a little more debugging while testing:
+```
+sudo plymouthd --debug --debug-file=/tmp/plymouth-debug-out ; sudo plymouth --show-splash ; for ((I=0;I<10;I++)); do sleep 1 ; sudo plymouth --update=event$I ; done ;sudo  plymouth --quit
+```
+
+
 ### Adding a new theme
 
 Add your new themes to:
