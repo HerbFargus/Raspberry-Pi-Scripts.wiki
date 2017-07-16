@@ -1,4 +1,4 @@
-Installing Plymouth on Raspbian Jessie:
+## Installing Plymouth on Raspbian Jessie:
 
 This assumes you are using raspbian lite. otherwise plymouth will already be installed.
 
@@ -37,7 +37,13 @@ sudo plymouth --show-splash
 sudo plymouth quit 
 ```
 
+### Adding a new theme
 
+Add your new themes to:
+
+```
+/usr/share/plymouth/themes/
+```
 
 # [Outdated] Getting Plymouth to work on a fresh raspbian Wheezy image (3.18.11-v7+)
 
