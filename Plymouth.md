@@ -51,6 +51,76 @@ Add your new themes to:
 /usr/share/plymouth/themes/
 ```
 
+## Using Plymouth on Ubuntu:
+
+## Installing Plymouth:
+
+```
+sudo apt-get install plymouth plymouth-themes plymouth-x11
+```
+
+### Adding Custom Themes:
+
+Add your new themes to:
+
+```
+/usr/share/plymouth/themes/
+```
+
+Install the New theme:
+
+```
+sudo update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth /usr/share/plymouth/themes/yourtheme/yourtheme.plymouth 500
+```
+
+Choose the New theme:
+
+```
+sudo update-alternatives --config default.plymouth
+```
+pick the number of the theme you want to choose
+
+Initialise on Boot:
+
+```
+sudo update-initramfs -u
+```
+
+### Preview Theme
+
+Create Script: plymouth.sh
+
+sudo chmod +x plymouth.sh
+sudo ./plymouth.sh
+
+
+```
+#!/bin/bash
+ 
+## Preview Plymouth Splash ##
+##      by _khAttAm_       ##
+##    www.khattam.info     ##
+##    License: GPL v3      ##
+ 
+chk_root () {
+ 
+  if [ ! $( id -u ) -eq 0 ]; then
+    echo Must be run as root
+    exit
+  fi
+ 
+}
+ 
+chk_root
+ 
+DURATION=$1
+ 
+if [ $# -ne 1 ]; then
+	DURATION=5
+fi
+ 
+plymouthd; plymouth --show-splash ; for ((I=0; I<$DURATION; I++)); do plymouth --update=test$I ; sleep 1; done; plymouth quit
+```
 # [Outdated] Getting Plymouth to work on a fresh raspbian Wheezy image (3.18.11-v7+)
 
 ## Get Plymouth
