@@ -48,4 +48,11 @@ and transfer to the downloads folder on your home folder then install addon from
 
 some cores are buggy and crash and others have janky inputs. but its functional
 
+### Data Cache
+
+The data cache is in
+
+```
+~/storage/.kodi/userdata/addon_data/plugin.program.iarl/temp_iarl
+```
 
