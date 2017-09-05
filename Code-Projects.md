@@ -1,4 +1,5 @@
 ### Web App Ideas
 
-- Simple web app to count days without rain (perhaps using openweather api)
-- Simple web app to count money made per second including deductions
+- Count days without rain (perhaps using openweather api)
+- Count money made per second including deductions
+- Air Quality comparison between your location and Beijing
