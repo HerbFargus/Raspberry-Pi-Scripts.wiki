@@ -40,3 +40,11 @@ led.pulse()
 
 pause()
 ```
+
+Creating a dialog gui to run python scripts:
+
+https://unix.stackexchange.com/questions/155636/dialog-menu-to-display-files-and-select-one-of-them
+
+and
+
+https://github.com/folkien/scripts/blob/493bff8f2ff8abc2344d6a99d75d8e21505fdf89/filelist.sh
