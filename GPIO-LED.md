@@ -48,3 +48,5 @@ https://unix.stackexchange.com/questions/155636/dialog-menu-to-display-files-and
 and
 
 https://github.com/folkien/scripts/blob/493bff8f2ff8abc2344d6a99d75d8e21505fdf89/filelist.sh
+
+https://pastebin.com/2cFgBdjb
