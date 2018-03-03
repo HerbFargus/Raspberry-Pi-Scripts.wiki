@@ -13,7 +13,7 @@ Now that I've explained my reasoning, this guide will detail how to convert a gi
 Assuming you are on a linux pc: install python and pip (should be installed with python by default)
 
 ```
-sudo apt-get install python
+sudo apt-get install python3 python3-pip libyaml-dev
 pip install --upgrade pip
 ```
 ### Install Mkdocs
