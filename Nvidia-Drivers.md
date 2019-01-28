@@ -44,3 +44,20 @@ sudo apt-get install nvidia-cuda-toolkit
 ```
 
 reboot
+
+Verify nvidia is running
+
+```
+nvidia-smi
+```
+
+Install Python 3:
+
+Anaconda is a simple way o do it: https://www.anaconda.com/download/#linux
+
+```
+bash Anaconda3-2018.12-Linux-x86_64.sh
+```
+
+Install Pytorch:
+
