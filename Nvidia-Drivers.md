@@ -61,3 +61,23 @@ bash Anaconda3-2018.12-Linux-x86_64.sh
 
 Install Pytorch:
 
+Pytorch.org:
+
+```
+conda install pytorch torchvision cuda100 -c pytorch
+
+sudo apt-get install python-pip
+pip install numpy opencv-python
+```
+
+Install ESRGAN:
+
+```
+git clone https://github.com/xinntao/ESRGAN.git
+```
+Download Samples from https://drive.google.com/drive/u/0/folders/17VYV_SoZZesU6mbxz2dMAIccSSlqLecY
+
+Test:
+```
+python test.py models/RRDB_ESRGAN_x4.pth
+```
